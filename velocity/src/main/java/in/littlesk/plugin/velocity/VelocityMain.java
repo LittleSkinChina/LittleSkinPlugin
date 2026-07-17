@@ -43,10 +43,6 @@ public class VelocityMain {
 
         String serverImpl = this.server.getVersion().getName();
         String serverVer = this.server.getVersion().getVersion();
-        if (!serverVer.startsWith("3.")) {
-            this.logger.error(Messages.INCOMPATIBLE_SERVER_MESSAGE_VELOCITY);
-            this.server.shutdown();
-        }
 
         Metrics metrics = this.metricsFactory.make(this, 29008);
         this.core = new Core(this.logger, serverImpl, serverVer);
